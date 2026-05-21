@@ -1,0 +1,29 @@
+{
+  "tasks": [
+    {
+      "name": "create_greeter",
+      "target_file": "local-agent/sandbox/greeter.py",
+      "action": "create",
+      "description": "Create a Python module with a greet(name) function that returns 'Hello, {name}!'. Include an if __name__ == '__main__' block that prints greet('World').",
+      "constraints": [
+        "use only standard library",
+        "include a one-line docstring on the function"
+      ],
+      "expected_symbols": ["def greet"],
+      "depends_on": []
+    },
+    {
+      "name": "add_farewell",
+      "target_file": "local-agent/sandbox/greeter.py",
+      "action": "modify",
+      "description": "Add a farewell(name) function that returns 'Goodbye, {name}!'. Update the main block to also print farewell('World') after the greet call.",
+      "constraints": [
+        "preserve the existing greet function",
+        "preserve the existing docstring",
+        "do not remove unrelated code"
+      ],
+      "expected_symbols": ["def greet", "def farewell"],
+      "depends_on": ["create_greeter"]
+    }
+  ]
+}
